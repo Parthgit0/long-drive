@@ -1,0 +1,21 @@
+{
+  "name": "rally-test",
+  "private": true,
+  "license": "MIT",
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5220",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "meshoptimizer": "*",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "three-mesh-bvh": "*",
+    "vite": "^8.4.5"
+  }
+}

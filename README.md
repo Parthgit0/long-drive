@@ -1,0 +1,6 @@
+# Wet forest road: a small test
+A driver's-eye view from a rally car in the rain, in the browser. `npm install`, `npm run dev`, then http://localhost:5220. It drives itself; arrow keys take over, space hands back.
+
+Rocks, firs, grass, ferns and surfaces are made from Poly Haven scans (CC0). The cabin, wheel, gloves, rain and road are drawn by code.
+
+`python3 -I tools/fetch.py` fetches the scans, `node tools/bake.mjs trees|plants|rocks|tex` makes the light copies in `public/data`, `node tools/light.mjs` works out the cabin's light (again after every change to `src/cabin.js`). Checks: `tools/try.mjs`, `tools/speed.mjs`, `tools/cost.mjs`, pictures: `tools/see.mjs`.

@@ -1,5 +1,5 @@
-# Two roads: a small test
-A driver's-eye view on two roads, in the browser: Ladakh in the sun (`?place=ladakh`, the default) and a wet forest (`?place=forest`). `npm install`, `npm run dev`, then http://localhost:5220. It drives itself; arrow keys take over, space hands back.
+# Three roads: a small test
+A driver's-eye view on three roads, in the browser: Ladakh in the sun (`?place=ladakh`, the default) and the Western Ghats in the monsoon (`?place=ghats`), a wet forest (`?place=forest`). `npm install`, `npm run dev`, then http://localhost:5220. It drives itself; arrow keys take over, space hands back.
 
 Rocks, firs, grass, ferns and surfaces are made from Poly Haven scans (CC0). The cabin, wheel, gloves, rain and road are drawn by code.
 
@@ -8,3 +8,5 @@ Rocks, firs, grass, ferns and surfaces are made from Poly Haven scans (CC0). The
 V or the button changes the view: inside, behind, beside. The off-roader is `src/rover.js` (our own design); after changing it run `node tools/shade.mjs`. Its luggage comes from Poly Haven scans (CC0). `node tools/smooth.mjs [place]` checks that no camera jerks.
 
 The sound is made in `src/sound.js` (M or the button turns it off). `node tools/loud.mjs [place]` records it to `work/<place>-<view>.wav`; aim for about -20 to -24 LUFS.
+
+In the Ghats a button (or T) offers a stop at the tea stall; `node tools/tea.mjs` checks it. The palms and bananas are grown in `tools/bake.html`; `src/ghats.js` holds the hills, water, cloud and stall.

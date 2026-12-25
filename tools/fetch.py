@@ -6,7 +6,7 @@ def save(u,p):
     p=os.path.normpath(os.path.join(R,p)); assert p.startswith(os.path.normpath(R)+os.sep)
     if not os.path.exists(p): os.makedirs(os.path.dirname(p),exist_ok=True); d=get(u); open(p+'.part','wb').write(d); os.rename(p+'.part',p)
 J=[]
-for i in ['fir_tree_01','fir_sapling_medium','rock_moss_set_01','rock_moss_set_02','grass_medium_01','grass_medium_02','fern_02','vintage_suitcase','metal_jerrycan_green','metal_toolbox']:
+for i in ['fir_tree_01','fir_sapling_medium','rock_moss_set_01','rock_moss_set_02','grass_medium_01','grass_medium_02','fern_02','vintage_suitcase','metal_jerrycan_green','painted_wooden_bench','wooden_stool_02','brass_diya_lantern','tea_set_01']:
     g=json.loads(get('https://api.polyhaven.com/files/'+i))['gltf']['1k']['gltf']; J.append((g['url'],f'{i}/{i}.gltf')); J+=[(x['url'],f'{i}/{n}') for n,x in g['include'].items()]
 for i in ['asphalt_02','forest_ground_04','gravel_road','leather_white','fabric_leather_01','denim_fabric','mossy_rock']:
     f=json.loads(get('https://api.polyhaven.com/files/'+i))

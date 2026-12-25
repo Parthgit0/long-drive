@@ -1,5 +1,5 @@
-# Wet forest road: a small test
-A driver's-eye view from a rally car in the rain, in the browser. `npm install`, `npm run dev`, then http://localhost:5220. It drives itself; arrow keys take over, space hands back.
+# Two roads: a small test
+A driver's-eye view on two roads, in the browser: Ladakh in the sun (`?place=ladakh`, the default) and a wet forest (`?place=forest`). `npm install`, `npm run dev`, then http://localhost:5220. It drives itself; arrow keys take over, space hands back.
 
 Rocks, firs, grass, ferns and surfaces are made from Poly Haven scans (CC0). The cabin, wheel, gloves, rain and road are drawn by code.
 

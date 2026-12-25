@@ -12,13 +12,15 @@ const stitch = (p, n, col, up, len = .0052, r = .0007) => { const c = curve(p), 
 
 // ---- the windscreen: a sheet, u to the right, v upward, bulging forward
 const BL = V(-.30, -.292, -.93), BR = V(1.04, -.292, -.86), TL = V(-.185, .225, -.50), TR = V(.94, .225, -.46);
-export const screen = (u, v) => { const a = BL.clone().lerp(BR, u), b = TL.clone().lerp(TR, u), p = a.lerp(b, v), f = 4 * u * (1 - u); p.z -= .075 * f; p.y += .02 * f * v + .012 * Math.sin(v * Math.PI); return p; };
+const screenL = (u, v) => { const a = BL.clone().lerp(BR, u), b = TL.clone().lerp(TR, u), p = a.lerp(b, v), f = 4 * u * (1 - u); p.z -= .075 * f; p.y += .02 * f * v + .012 * Math.sin(v * Math.PI); return p; };
 const SL = [V(-.425, -.262, -.70), V(-.425, -.262, .62), V(-.36, .20, .55), V(-.33, .215, -.33)];
-export const pane = (u, v) => SL[0].clone().lerp(SL[1], u).lerp(SL[3].clone().lerp(SL[2], u), v);
-const SR = [V(1.16, -.262, -.66), V(1.16, -.262, .62), V(1.08, .20, .55), V(1.05, .215, -.33)], paneR = (u, v) => SR[0].clone().lerp(SR[1], u).lerp(SR[3].clone().lerp(SR[2], u), v);
-export const PIVOT = [.545, -.035], WIPE = { a0: 1.02, a1: -.24, r0: .10, r1: .60, T: 1.45 }; // in metres on the glass: across from its left foot, and up it
+const paneL = (u, v) => SL[0].clone().lerp(SL[1], u).lerp(SL[3].clone().lerp(SL[2], u), v);
+const SR = [V(1.16, -.262, -.66), V(1.16, -.262, .62), V(1.08, .20, .55), V(1.05, .215, -.33)], paneF = (u, v) => SR[0].clone().lerp(SR[1], u).lerp(SR[3].clone().lerp(SR[2], u), v);
+const flip = p => V(-p.x, p.y, p.z);
+/** The car as drawn has the driver on the left; everything is turned over for India. u still runs from left to right as seen from inside. */
+export const screen = (u, v) => flip(screenL(1 - u, v)), pane = (u, v) => flip(paneF(u, v)), paneR = (u, v) => flip(paneL(u, v)), PIVOT = [1.30 - .545, -.035], WIPE = { a0: 1.02, a1: -.24, r0: .10, r1: .60, T: 1.45 }; // in metres on the glass: across from its left foot, and up it
 
-function shell() {
+function shell() { const screen = screenL, pane = paneL, paneR = paneF;
   const L = [], blk = 0x0b0c0d, pad = { r: .72, k: 1 };
   // dash: flat top, a rolled edge, then down
   const prof = [[0, .006, 0], [.05, .012, .004], [.17, .012, .01], [.262, .004, .012], [.292, -.012, .012], [.303, -.04, .01], [.298, -.085, .006], [.27, -.16, 0], [.25, -.25, 0], [.25, -.42, 0]], pc = curve(prof.map(([z, y]) => [0, y, z])); const top = (u, t) => { const b = screen(u, 0), q = pc.getPoint(t); return V(lerp(-.44, 1.2, u), -.300 + q.y + .012 * Math.sin(u * 3) - .016 * Math.exp(-(((u - .27) / .13) ** 2)) * 0, b.z + .01 + q.z * lerp(1, 1.08, u)); };
@@ -43,7 +45,7 @@ function shell() {
   for (let i = 0; i < 4; i++) L.push(cyl(.0042, .006, .392 + i * .0245, -.2905, -.7265 + i * .0068, i === 3 ? 0xb3261e : 0x26292b, { r: .4 }, [Math.PI / 2 - .2, -.28, 0]));
   L.push(bx(.075, .018, .0025, .70, -.352, -.578, 0xa9aba6, { r: .42, m: .7 }, [.1, 0, 0])); for (const x of [.668, .732]) L.push(cyl(.0022, .004, x, -.352, -.5765, 0x303234, { r: .3, m: 1 }));
   L.push(tube([[.36, -.285, -.76], [.33, -.29, -.80], [.24, -.287, -.84], [.1, -.288, -.862]], .0026, 0x09090a, { r: .5 }, 40, 7), tube([[.365, -.287, -.76], [.34, -.291, -.79], [.27, -.289, -.835], [.12, -.289, -.868]], .0018, 0xb8791a, { r: .5 }, 40, 6));
-  return mergeGeometries(L);
+  const g = mergeGeometries(L); for (const k of ['position', 'normal']) { const a = g.attributes[k]; for (let i = 0; i < a.count; i++) a.setX(i, -a.getX(i)); } return g;
 }
 // ---- the wheel, lying in its own plane; +z looks at the driver
 export const RIM = .172;

@@ -6,3 +6,5 @@ Rocks, firs, grass, ferns and surfaces are made from Poly Haven scans (CC0). The
 `python3 -I tools/fetch.py` fetches the scans, `node tools/bake.mjs trees|plants|rocks|tex` makes the light copies in `public/data`, `node tools/light.mjs` works out the cabin's light (again after every change to `src/cabin.js`). Checks: `tools/try.mjs`, `tools/speed.mjs`, `tools/cost.mjs`, pictures: `tools/see.mjs`.
 
 V or the button changes the view: inside, behind, beside. The off-roader is `src/rover.js` (our own design); after changing it run `node tools/shade.mjs`. Its luggage comes from Poly Haven scans (CC0). `node tools/smooth.mjs [place]` checks that no camera jerks.
+
+The sound is made in `src/sound.js` (M or the button turns it off). `node tools/loud.mjs [place]` records it to `work/<place>-<view>.wav`; aim for about -20 to -24 LUFS.

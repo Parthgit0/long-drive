@@ -1,4 +1,4 @@
-# Three roads: a small test
+# Chai Stop
 A driver's-eye view on three roads, in the browser: Ladakh in the sun (`?place=ladakh`, the default) and the Western Ghats in the monsoon (`?place=ghats`), a wet forest (`?place=forest`). `npm install`, `npm run dev`, then http://localhost:5220. It drives itself; arrow keys take over, space hands back.
 
 Rocks, firs, grass, ferns and surfaces are made from Poly Haven scans (CC0). The cabin, wheel, gloves, rain and road are drawn by code.
@@ -9,4 +9,4 @@ V or the button changes the view: inside, behind, beside. The off-roader is `src
 
 The sound is made in `src/sound.js` (M or the button turns it off). `node tools/loud.mjs [place]` records it to `work/<place>-<view>.wav`; aim for about -20 to -24 LUFS.
 
-In the Ghats a button (or T) offers a stop at the tea stall; `node tools/tea.mjs` checks it. The palms and bananas are grown in `tools/bake.html`; `src/ghats.js` holds the hills, water, cloud and stall.
+The page opens with a start screen (`?go=1` skips it). E gets out and in anywhere, on foot the arrows or W A S D walk, P takes a photo card. In the Ghats a button (or T) offers a stop at the tea stall, where you can take a glass and sip (space); `node tools/tea.mjs` plays all of this. The palms and bananas are grown in `tools/bake.html`; `src/ghats.js` holds the hills, water, cloud and stall.

@@ -1,3 +1,23 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Three roads: a small test</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,">
-<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#view{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s}.on #view{opacity:1}p{position:fixed;left:20px;bottom:14px;margin:0;color:#ccd2d4;font:14px 'Helvetica Neue',Arial,sans-serif;opacity:.7}a{color:#fff;text-underline-offset:3px}button{font:inherit;color:#fff;background:#ffffff22;border:0;border-radius:5px;padding:7px 13px;cursor:pointer}button:hover{background:#ffffff3a}p{text-shadow:0 1px 4px #000a}.tea{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);font:600 18px 'Avenir Next','Helvetica Neue',Arial,sans-serif;background:#a8261ce6;padding:12px 24px;opacity:0;visibility:hidden;transition:opacity .4s}.tea:hover{background:#c0322a}.tea.on{opacity:1;visibility:visible}</style></head>
-<body><canvas id="view"></canvas><button class="tea">Stop for chai</button><p>It drives itself. Arrow keys: take over. Space: hand back. V: view. M: sound. &nbsp; <button class="view">Change view</button> <button class="sound">Sound: on</button> &nbsp; <a href="?place=ladakh">Ladakh</a> &nbsp; <a href="?place=ghats">Western Ghats</a> &nbsp; <a href="?place=forest">Wet forest</a></p><script type="module" src="./src/main.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chai Stop: a slow drive through India</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A calm drive in your browser. Ladakh in the sun, the Western Ghats in the rain. Look around, get out, have a chai.">
+<meta name="theme-color" content="#14110e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23a8261c'/><path d='M10 9h12l-2 16h-8z' fill='%23f6e6b8'/><path d='M10.6 14h10.8l-1.4 11h-8z' fill='%23b5682c'/></svg>">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<div class="acts" role="group" aria-label="What to do"></div>
+<div class="bar"><span class="hint">It drives itself. Arrow keys: take over. Space: hand back.</span><span class="tools"><button class="leave" title="E"><i>Get out</i><i>Get in</i></button><button class="view" title="V">View</button><button class="photo" title="P">Photo</button><button class="sound" title="M">Sound: on</button><button class="home">Places</button></span></div>
+<main class="start"><div class="sign"><h1>Chai Stop</h1><p>a slow drive through India</p></div><p class="how">Sit back, it drives itself. Take the wheel, or get out and walk. In the Ghats, stop for a chai.</p>
+<div class="places"><button class="place" data-p="ghats"><img src="./ghats.webp" alt=""><b>Western Ghats</b><span>Monsoon, waterfalls, a tea stall</span></button><button class="place" data-p="ladakh"><img src="./ladakh.webp" alt=""><b>Ladakh</b><span>High sun, dust, prayer flags</span></button><button class="place" data-p="forest"><img src="./forest.webp" alt=""><b>Wet Forest</b><span>Firs, fog, rain on the roof</span></button></div>
+<p class="fine">Best on a computer, with sound. Trees, rocks and luggage are made from Poly Haven scans (CC0).</p></main>
+<div class="card" role="dialog" aria-label="Your photo"><img alt="Your photo as a card"><div><button class="save first">Save</button><button class="share">Share</button><button class="back">Back to the road</button></div></div>
+<p class="wait">On the way…</p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

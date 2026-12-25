@@ -1,7 +1,7 @@
 // What every shader outside the car shares: the grey light, the sky with its hills, and the fog.
 import * as THREE from 'three';
 const asked = new URLSearchParams(location.search).get('place');
-export const PLACE = ['forest', 'ghats'].includes(asked) ? asked : 'ladakh', DRY = PLACE === 'ladakh', GH = PLACE === 'ghats', BIG = DRY || GH;
+export const PLACE = ['forest', 'ghats', 'ladakh'].includes(asked) ? asked : 'ghats', DRY = PLACE === 'ladakh', GH = PLACE === 'ghats', BIG = DRY || GH;
 /** Towards the sun; Ladakh only. */
 export const SUN = new THREE.Vector3(-Math.sin(1.12) * Math.cos(.50), Math.sin(.50), -Math.cos(1.12) * Math.cos(.50));
 export const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t, smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
